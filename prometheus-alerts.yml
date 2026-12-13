@@ -1,0 +1,53 @@
+groups:
+  - name: pihole
+    rules:
+      - alert: PiholeExporterDown
+        expr: up{job="pihole"} == 0
+        for: 5m
+        labels:
+          severity: critical
+          component: pihole
+        annotations:
+          summary: "Pi-hole exporter down on {{ $labels.instance }}"
+          description: "Prometheus has been unable to reach the Pi-hole exporter on {{ $labels.instance }} for more than 5 minutes."
+
+      - alert: PiholeDown
+        expr: pihole_up == 0
+        for: 5m
+        labels:
+          severity: critical
+          component: pihole
+        annotations:
+          summary: "Pi-hole {{ $labels.pihole }} cannot be read"
+          description: "The API of {{ $labels.pihole }} has failed for more than 5 minutes. The exporter log has the reason."
+
+      - alert: PiholeBlockingDisabled
+        expr: pihole_blocking_enabled == 0
+        for: 30m
+        labels:
+          severity: warning
+          component: pihole
+        annotations:
+          summary: "Blocking is off on {{ $labels.pihole }}"
+          description: "Blocking has been disabled on {{ $labels.pihole }} for more than 30 minutes."
+
+      # Pi-hole updates the blocklists weekly.
+      - alert: PiholeBlocklistsOutdated
+        expr: time() - pihole_gravity_last_update_timestamp_seconds > 8 * 86400
+        for: 1h
+        labels:
+          severity: warning
+          component: pihole
+        annotations:
+          summary: "Blocklists on {{ $labels.pihole }} are outdated"
+          description: "The blocklists on {{ $labels.pihole }} have not been updated for more than 8 days."
+
+      - alert: PiholeDiagnosisMessages
+        expr: pihole_diagnosis_messages > 0
+        for: 15m
+        labels:
+          severity: warning
+          component: pihole
+        annotations:
+          summary: "Pi-hole {{ $labels.pihole }} reports problems"
+          description: "{{ $value }} message(s) under Tools > Pi-hole diagnosis."

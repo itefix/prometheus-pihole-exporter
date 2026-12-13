@@ -1,0 +1,18 @@
+services:
+  pihole-exporter:
+    image: ghcr.io/itefix/prometheus-pihole-exporter:latest
+    build: .
+    restart: unless-stopped
+    ports:
+      - "9617:9617"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PIHOLE_INSTANCES: home,office
+      PIHOLE_HOME_URL: http://192.168.1.2
+      PIHOLE_HOME_PASSWORD: ${PIHOLE_HOME_PASSWORD:?Set PIHOLE_HOME_PASSWORD}
+      PIHOLE_OFFICE_URL: https://pihole.office.example
+      PIHOLE_OFFICE_PASSWORD: ${PIHOLE_OFFICE_PASSWORD:?Set PIHOLE_OFFICE_PASSWORD}

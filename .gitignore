@@ -1,0 +1,9 @@
+.env
+*.log
+*.swp
+.idea/
+.vscode/
+.claude/
+/pihole-exporter
+/prometheus-pihole-exporter
+/secrets/
