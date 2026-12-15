@@ -79,6 +79,8 @@ Pi-hole reports query statistics over a moving 24 hour window. They are gauges (
 - [prometheus-alerts.yml](prometheus-alerts.yml): alert rules
 - [grafana-dashboard.json](grafana-dashboard.json): import under Dashboards > New > Import
 
+![Grafana dashboard](pihole-dashboard.png)
+
 ## Sessions
 
 The exporter logs in once per Pi-hole, reuses the session and logs out when stopped. Pi-hole limits concurrent sessions (`webserver.api.max_sessions`), so if other API clients use them all up, logins fail until one expires.
